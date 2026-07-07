@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>창업지원 집행 체크리스트 · 성림조형원</title>
+<style>
+  :root{
+    --paper:#FBF6EC; --card:#F5EDDB; --card-lit:#FBEFD3;
+    --ink:#2A2018; --ink-soft:#7A6B55; --line:#E6D9BF; --line-soft:#EFE6D2;
+    --amber:#E0952B; --amber-deep:#C4761A; --celadon:#5B7A6E;
+    --dancheong:#B23A2E; --glow:rgba(224,149,43,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:28px 18px 60px}
+  header{margin-bottom:18px}
+  .eyebrow{font-size:12px; letter-spacing:.14em; color:var(--celadon); font-weight:700; text-transform:uppercase; margin-bottom:8px}
+  h1{font-size:30px; font-weight:800; letter-spacing:-.01em; line-height:1.15}
+  h1 .glow{color:var(--amber-deep)}
+  .sub{margin-top:8px; color:var(--ink-soft); font-size:14px}
+  .sub b{color:var(--ink); font-weight:700}
+
+  .banner{margin-top:18px; padding:16px 18px; border-radius:14px;
+    background:linear-gradient(180deg,#fff8ea,#f7ecd3); border:1px solid var(--line);
+    display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px}
+  .dday{display:flex; align-items:baseline; gap:8px}
+  .dday .num{font-size:34px; font-weight:800; color:var(--dancheong); line-height:1}
+  .dday .lbl{font-size:13px; color:var(--ink-soft)}
+  .dday .date{font-size:13px; font-weight:700; color:var(--ink)}
+  .totalbox{flex:1 1 240px; min-width:200px}
+  .totalbox .row{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px}
+  .totalbox .row b{font-weight:800}
+  .bar{height:12px; border-radius:8px; background:#eaddc2; overflow:hidden}
+  .bar > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--amber),var(--amber-deep)); transition:width .35s ease}
+
+  .grid{margin-top:22px; display:grid; grid-template-columns:1fr; gap:14px}
+  @media(min-width:720px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{position:relative; border:1px solid var(--line); border-left:4px solid var(--line);
+    border-radius:14px; background:var(--card); padding:16px 16px 14px;
+    transition:box-shadow .3s ease, background .3s ease, border-color .3s ease}
+  .card.lit{background:var(--card-lit); border-left-color:var(--amber);
+    box-shadow:0 0 0 1px rgba(224,149,43,.25), 0 8px 26px -10px var(--glow)}
+  .card .head{display:flex; align-items:flex-start; gap:12px}
+  .badge{flex:0 0 auto; width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
+    font-size:20px; font-weight:800; background:#eadfc6; color:var(--ink-soft); transition:.3s}
+  .card.lit .badge{background:var(--amber); color:#fff; box-shadow:0 0 16px -2px var(--glow)}
+  .titlebox{flex:1; min-width:0}
+  .titlebox .nm{font-size:16px; font-weight:800}
+  .titlebox .cat{font-size:11.5px; color:var(--ink-soft); margin-top:2px}
+  .money{text-align:right; font-size:12px; line-height:1.35; white-space:nowrap}
+  .money .g{font-weight:800}
+  .money .v{color:var(--ink-soft)}
+  .ribbon{position:absolute; top:12px; right:-1px; background:var(--dancheong); color:#fff;
+    font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:8px 0 0 8px; letter-spacing:.04em}
+  .basis{margin-top:10px; font-size:12px; color:var(--ink-soft); background:var(--line-soft); border-radius:8px; padding:7px 10px}
+  .basis b{color:var(--ink)}
+  .steps{margin-top:12px; display:grid; gap:2px}
+  .step{display:flex; align-items:center; gap:10px; padding:7px 6px; border-radius:8px; cursor:pointer; user-select:none; transition:background .12s}
+  .step:hover{background:var(--line-soft)}
+  .step:focus-visible{outline:2px solid var(--amber); outline-offset:1px}
+  .box{flex:0 0 auto; width:20px; height:20px; border-radius:6px; border:2px solid #cbba97; background:#fff; display:grid; place-items:center; transition:.15s}
+  .box svg{width:12px; height:12px; opacity:0; transform:scale(.6); transition:.15s}
+  .step.done .box{background:var(--amber); border-color:var(--amber)}
+  .step.done .box svg{opacity:1; transform:scale(1)}
+  .step .txt{font-size:13.5px}
+  .step .hint{font-size:11px; color:var(--ink-soft); margin-left:4px}
+  .step.done .txt{color:var(--ink-soft); text-decoration:line-through; text-decoration-color:#d9c9a6}
+  .cardfoot{margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--ink-soft)}
+  .minibar{flex:1; height:7px; border-radius:6px; background:#eaddc2; overflow:hidden}
+  .minibar > i{display:block; height:100%; width:0%; background:var(--amber); transition:width .3s}
+
+  .rules{margin-top:26px; padding:16px 18px; border-radius:14px; border:1px dashed var(--line); background:#fdf9f0}
+  .rules h3{font-size:13px; color:var(--celadon); margin-bottom:8px; letter-spacing:.02em}
+  .rules ul{list-style:none; display:grid; gap:6px}
+  .rules li{font-size:13px; color:var(--ink); padding-left:18px; position:relative}
+  .rules li::before{content:"·"; position:absolute; left:6px; color:var(--amber-deep); font-weight:800}
+  .rules li b{color:var(--dancheong)}
+  .flow{font-size:12px; color:var(--ink-soft); margin-top:10px}
+  .flow b{color:var(--ink)}
+
+  .actions{margin-top:20px; display:flex; align-items:center; gap:12px}
+  .status{font-size:12px; color:var(--ink-soft); margin-right:auto; display:flex; align-items:center; gap:7px}
+  .dot{width:9px; height:9px; border-radius:50%; background:#c9b892; transition:background .2s}
+  .status.ok .dot{background:var(--celadon)} .status.saving .dot{background:var(--amber)} .status.off .dot{background:var(--dancheong)}
+  .reset{font:inherit; font-size:12.5px; color:var(--ink-soft); background:none; border:1px solid var(--line); padding:8px 14px; border-radius:9px; cursor:pointer}
+  .reset:hover{border-color:var(--dancheong); color:var(--dancheong)}
+
+  @media(prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">사회적기업 창업지원사업 · 재도전형 · 집행/정산 체크리스트</div>
+    <h1>창업지원 <span class="glow">집행</span> 체크리스트</h1>
+    <p class="sub"><b>성림조형원 사회적협동조합</b> · 보조금 2,000만(공급가) + 부가세 10% 자부담(과세분) = <b>약 2,200만원</b></p>
+  </header>
+
+  <div class="banner">
+    <div class="dday">
+      <span class="num" id="dday">D-…</span>
+      <div><div class="lbl">협약·정산 마감</div><div class="date">2026. 12. 31.</div></div>
+    </div>
+    <div class="totalbox">
+      <div class="row"><span>전체 진행률</span><b id="pctTxt">0%</b></div>
+      <div class="bar"><i id="totalBar"></i></div>
+      <div class="row" style="margin-top:6px"><span>완료 항목</span><b id="doneTxt">0 / 7</b></div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="rules">
+    <h3>모든 집행 공통 4원칙</h3>
+    <ul>
+      <li>모든 집행은 <b>진흥원 사전승인(별지2호)</b> 후에만 — 무승인 집행은 환수</li>
+      <li>결제는 <b>전용 체크카드(클린카드)</b> 1순위 · 집행 후 <b>14일 내 W-iRIS 등록</b></li>
+      <li>비목 간 전용 불가(사업모델개발비 ↔ 운영경비) · 세목 조정만 <b>별지3호 사전승인</b></li>
+      <li>거래처 금지 — <b>가족·조합원·본인 임원 회사·다른 창업팀</b></li>
+    </ul>
+    <p class="flow">한 줄 흐름: <b>사전승인 → 견적·계약 → 클린카드 → 세금계산서 → W-iRIS 14일 → 결과보고서</b> 6개 다 채우면 그 항목에 불이 켜짐.</p>
+  </div>
+
+  <div class="actions">
+    <span class="status" id="status"><span class="dot"></span><span id="statusTxt">연결 중…</span></span>
+    <button class="reset" id="reset">전체 초기화</button>
+  </div>
+</div>
+
+<script>
+const STEPS=[
+  {t:"사전승인",h:"진흥원 별지2호"},
+  {t:"견적·계약",h:"외주=비교견적+계약서"},
+  {t:"클린카드 결제",h:"전용 체크카드"},
+  {t:"세금계산서·증빙",h:"공급가+부가세 분리"},
+  {t:"W-iRIS 14일 등록",h:"집행 후 14일 내"},
+  {t:"결과보고서·산출물",h:"증빙사진"},
+];
+const ITEMS=[
+  {no:"①",nm:"기자재·워크스테이션",cat:"사업모델개발비-기자재",g:"300만",v:"30만",
+   b:"워크스테이션 1식 · 단가 300만(100만 초과 → 심의위원회 사전심의, 별지6호) · 비교견적 2곳 · 결제완료",
+   out:"자산 실물사진, 5년 자산관리대장 등록, 결제 세금계산서"},
+  {no:"②",nm:"시제품 외주 · 전통등 DIY 관광키트",cat:"사업모델개발비-외주용역",g:"490만",v:"49만",
+   b:"490만(500만 미만이라 심의 제외) · 별지7호 추진계획서 · 비교견적(300만 초과) · 용역계약서(200만 이상 필수) · 업체요건: 사업자·업력1년↑·비이해관계자",
+   out:"시제품 실물·증빙사진, 결과보고서, 세금계산서"},
+  {no:"③",nm:"홈페이지 제작·고도화 외주",cat:"사업모델개발비-외주용역",g:"180만",v:"18만",
+   b:"200만 미만 → 용역계약서 생략 가능(견적서·결과보고서는 필요) · 업체요건 동일(사업자·업력1년↑·비이해관계자)",
+   out:"홈페이지 화면 캡처, 결과보고서, 세금계산서"},
+  {no:"④",nm:"지식재산권",cat:"사업모델개발비-지식재산권",g:"410만",v:"일부(대행분)",req:"급함",
+   b:"디자인권 150만×2 + 상표권 110만×1 · 출원인=대표 본인/법인 · 건별 별지2호 사전승인 · 성공보수 불가(선금은 등록대행분만) · 관납료 비과세·대행수수료 과세",
+   out:"출원신청서·출원사실증명원·등록증 — 협약기간 내 '등록 완료' 필수(미등록 시 전액 환수)"},
+  {no:"⑤",nm:"홍보·마케팅",cat:"사업모델개발비-홍보마케팅",g:"490만",v:"49만",
+   b:"다국어영상 300만 + 키트 메이킹영상 120만 + 온라인 홍보대행 70만 · 12.31 후까지 소진되는 홍보비 불가(계약기간 확인)",
+   out:"영상·광고 결과보고서, 화면캡처/증빙사진"},
+  {no:"⑥",nm:"사무용품(일반운영비)",cat:"운영경비-일반운영비",g:"40만",v:"4만",
+   b:"사무용품 400,000원 − 이행보증보험 40,420원 = 실제 359,580원 · 전용 체크카드 결제 · 종료 임박 몰아 구입 금지",
+   out:"구매 세금계산서·영수증 (이행보증보험은 이 예산에서 집행 완료)"},
+  {no:"⑦",nm:"활동비",cat:"운영경비-활동비",g:"90만",v:"없음(비과세)",
+   b:"월 30만 × 3개월(5·6·7월) · 신청한 달에 법인통장 이체 · 증빙 불필요 · 전액 신청완료(사실상 종결) — 아래 단계는 참고용",
+   out:"통장 이체내역(증빙 불필요)"},
+];
+const PROJECT="sl-startup-2026"; // ← 이 사업만의 이름표 (다른 사업과 절대 겹치면 안 됨)
+const API="/api/state?p="+PROJECT;
+const CHECK='<svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let state=ITEMS.map(()=>STEPS.map(()=>false));
+let lastSave=0, saveTimer=null;
+
+function setStatus(kind,txt){
+  const s=document.getElementById("status");
+  s.className="status "+kind;
+  document.getElementById("statusTxt").textContent=txt;
+}
+function validShape(a){return Array.isArray(a)&&a.length===ITEMS.length&&a.every(r=>Array.isArray(r)&&r.length===STEPS.length);}
+
+async function pull(){
+  try{
+    const r=await fetch(API,{cache:"no-store"});
+    if(!r.ok) throw 0;
+    const data=await r.json();
+    if(validShape(data) && Date.now()-lastSave>2500){ state=data; render(); }
+    setStatus("ok","동기화됨");
+  }catch(e){ setStatus("off","오프라인 — 이 기기에만 저장 안 됨"); }
+}
+async function push(){
+  setStatus("saving","저장 중…"); lastSave=Date.now();
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
+    if(!r.ok) throw 0;
+    setStatus("ok","동기화됨");
+  }catch(e){ setStatus("off","저장 실패 — 연결 확인"); }
+}
+function queueSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(push,350); }
+
+function render(){
+  const grid=document.getElementById("grid"); grid.innerHTML="";
+  ITEMS.forEach((it,i)=>{
+    const done=state[i].filter(Boolean).length, lit=done===STEPS.length;
+    const card=document.createElement("div");
+    card.className="card"+(lit?" lit":"");
+    card.innerHTML=`
+      ${it.req?'<span class="ribbon">'+(it.req===true?'필수':it.req)+'</span>':''}
+      <div class="head">
+        <div class="badge">${it.no}</div>
+        <div class="titlebox"><div class="nm">${it.nm}</div><div class="cat">${it.cat}</div></div>
+        <div class="money"><span class="g">${it.g}</span><br><span class="v">부가세 ${it.v}</span></div>
+      </div>
+      <div class="basis"><b>산출근거</b> · ${it.b}<br><b>산출물</b> · ${it.out}</div>
+      <div class="steps"></div>
+      <div class="cardfoot"><div class="minibar"><i style="width:${done/STEPS.length*100}%"></i></div><span>${done}/${STEPS.length}</span></div>`;
+    const steps=card.querySelector(".steps");
+    STEPS.forEach((s,j)=>{
+      const on=state[i][j];
+      const row=document.createElement("div");
+      row.className="step"+(on?" done":""); row.tabIndex=0;
+      row.setAttribute("role","checkbox"); row.setAttribute("aria-checked",on);
+      row.innerHTML=`<span class="box">${CHECK}</span><span class="txt">${s.t}${s.h?'<span class="hint">'+s.h+'</span>':''}</span>`;
+      const toggle=()=>{ state[i][j]=!state[i][j]; render(); queueSave(); };
+      row.addEventListener("click",toggle);
+      row.addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle();} });
+      steps.appendChild(row);
+    });
+    grid.appendChild(card);
+  });
+  const total=ITEMS.length*STEPS.length, doneSteps=state.reduce((a,r)=>a+r.filter(Boolean).length,0);
+  const doneItems=state.filter(r=>r.every(Boolean)).length, pct=Math.round(doneSteps/total*100);
+  document.getElementById("totalBar").style.width=pct+"%";
+  document.getElementById("pctTxt").textContent=pct+"%";
+  document.getElementById("doneTxt").textContent=doneItems+" / "+ITEMS.length;
+}
+
+function setDday(){
+  const t=new Date("2026-12-31T00:00:00"), n=new Date(); n.setHours(0,0,0,0);
+  const d=Math.round((t-n)/86400000);
+  document.getElementById("dday").textContent=d>0?("D-"+d):(d===0?"D-DAY":"마감");
+}
+
+(async()=>{
+  setDday(); render();
+  await pull();
+  setInterval(pull,8000); // 8초마다 다른 기기 변경사항 확인
+  document.getElementById("reset").addEventListener("click",()=>{
+    if(!confirm("모든 체크를 지웁니다. 모든 기기에서 지워집니다. 계속할까요?")) return;
+    state=ITEMS.map(()=>STEPS.map(()=>false)); render(); queueSave();
+  });
+})();
+</script>
+</body>
+</html>
