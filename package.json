@@ -1,0 +1,9 @@
+{
+  "name": "silla-light-checklist",
+  "version": "1.0.0",
+  "description": "천년 신라의 빛을 담다 - 정산 체크리스트 (기기 간 공유)",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
